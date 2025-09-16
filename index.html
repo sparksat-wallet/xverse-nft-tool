@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SparkCat Transfer Tool</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>SparkCat Transfer Tool</h1>
+
+    <!-- Step 1: Import Mnemonic -->
+    <div class="section">
+      <h2>Step 1: Enter Your Recovery Phrase</h2>
+
+      <!-- Important Reminders -->
+      <div class="reminder-box">
+        <div class="reminder-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#667eea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span><strong>Open Source:</strong>
+            <a href="https://github.com/sparksat-wallet/xverse-nft-tool" target="_blank">
+              https://github.com/sparksat-wallet/xverse-nft-tool
+            </a>
+            - We recommend downloading and running the code locally for enhanced security
+          </span>
+        </div>
+        <div class="reminder-item warning">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span><strong>Security Warning:</strong>
+            To avoid asset loss, ensure your Xverse wallet (both L1 and Spark) <strong>contains NO assets</strong> before transferring, as NFT transfers don't require gas fees
+          </span>
+        </div>
+      </div>
+
+      <textarea
+        id="mnemonic"
+        placeholder="Enter your 12 or 24 word recovery phrase..."
+        rows="3"
+      ></textarea>
+
+      <div class="input-group">
+        <label for="accountCount">Number of Xverse Accounts:</label>
+        <div class="xverse-guide">
+          <p class="guide-text">Count your Xverse accounts as shown below:</p>
+          <img src="https://i.imgur.com/DFfc5d9.png" alt="Xverse Accounts Example" class="xverse-example-img">
+          <p class="guide-note">In this example, there are 2 accounts (Account 1 and Account 2)</p>
+        </div>
+        <input
+          type="number"
+          id="accountCount"
+          min="1"
+          value="1"
+          placeholder="e.g., 2"
+        >
+      </div>
+
+      <button id="loadWallets" class="btn-primary">Load Wallets</button>
+    </div>
+
+    <!-- Step 2: Display NFT Balances -->
+    <div class="section" id="nftSection" style="display: none;">
+      <h2>Step 2: NFT Balances</h2>
+      <div id="loadingMessage" class="loading">Loading NFT data...</div>
+      <div id="walletsList" class="wallets-grid"></div>
+    </div>
+
+    <!-- Step 3: Transfer NFTs -->
+    <div class="section" id="transferSection" style="display: none;">
+      <h2>Step 3: Transfer NFTs</h2>
+      <div class="input-group">
+        <label for="targetAddress">Target Address:</label>
+        <input
+          type="text"
+          id="targetAddress"
+          placeholder="Enter the Spark address to receive NFTs"
+        >
+        <small>
+          Don't have a wallet? Visit
+          <a href="https://sparksat.app/" target="_blank">sparksat.app</a>
+          to create one
+        </small>
+      </div>
+
+      <button id="transferAll" class="btn-success">Transfer All NFTs</button>
+
+      <div id="transferProgress" class="progress" style="display: none;">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="transferStatus"></div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="section" id="resultsSection" style="display: none;">
+      <h2>Transfer Results</h2>
+      <div id="transferResults"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
